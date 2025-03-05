@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แสดงรายวิชา</title>
+</head>
+<body>
+    <h1>รายวิชาทั้งหมด</h1>
+    <table border="1">
+        <tr>
+            <th>รหัสวิชา</th>
+            <th>ชื่อวิชา</th>
+            <th>การกระทำ</th>
+        </tr>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.code }}</td>
+            <td>{{ course.name }}</td>
+            <td><a href="{% url 'edit_course' course.code %}">แก้ไข</a> | <a href="{% url 'delete_course' course.code %}">ลบ</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'search_by_code' %}">ค้นหาด้วยรหัสวิชา</a><br>
+    <a href="{% url 'search_by_name' %}">ค้นหาด้วยชื่อวิชา</a>
+</body>
+</html>
